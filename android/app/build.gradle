@@ -82,8 +82,8 @@ android {
         applicationId "com.highway"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2 //27-01-2026
+        versionName "2.0.1"
     }
     signingConfigs {
         debug {
@@ -117,3 +117,4 @@ dependencies {
         implementation jscFlavor
     }
 }
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")

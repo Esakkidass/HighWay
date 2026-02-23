@@ -1,0 +1,45 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/HostGrotesk-Bold.ttf",
+      "sha1": "14bd8dc7f432723d9fc5e70047c81ee50d66d444"
+    },
+    {
+      "path": "src/assets/fonts/HostGrotesk-ExtraBold.ttf",
+      "sha1": "23e5cc4a301c4f4adb8f14fd73892339acad5a94"
+    },
+    {
+      "path": "src/assets/fonts/HostGrotesk-SemiBold.ttf",
+      "sha1": "65e886e0827aeea9acb15db00f05c8b8415ad0cf"
+    },
+    {
+      "path": "src/assets/fonts/Montserrat-Light.ttf",
+      "sha1": "9dfbddad5025d8d224b4939e54c1a4ac8ac6015b"
+    },
+    {
+      "path": "src/assets/fonts/Montserrat-Regular.ttf",
+      "sha1": "bb895d19b8a1fbe1c57fc89cac5da82fdc8fdef4"
+    },
+    {
+      "path": "src/assets/fonts/Poppins-SemiBold.ttf",
+      "sha1": "8a4ace9392d06bcb7f8ea2f5169b07e4c383a90d"
+    },
+    {
+      "path": "src/assets/fonts/PTSans-Bold.ttf",
+      "sha1": "356c8987ef7a8752108cf7b7a86d1f1bf0c60999"
+    },
+    {
+      "path": "src/assets/fonts/ScopeOne-Regular.ttf",
+      "sha1": "306c812782df99595840e73250f89222c0323fbb"
+    },
+    {
+      "path": "src/assets/fonts/Shanti-Regular.ttf",
+      "sha1": "67b9480a8df85a136036b254f95a2abb6be06dd3"
+    },
+    {
+      "path": "src/assets/fonts/Ubuntu-Bold.ttf",
+      "sha1": "020aaec9cdeb59aa8ebd2e4c693527cddb2d1577"
+    }
+  ]
+}

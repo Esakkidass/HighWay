@@ -1,0 +1,64 @@
+diff --git a/node_modules/native-base/src/hooks/useKeyboardDismissable.ts b/node_modules/native-base/src/hooks/useKeyboardDismissable.ts
+index f3cfa44..300956f 100644
+--- a/node_modules/native-base/src/hooks/useKeyboardDismissable.ts
++++ b/node_modules/native-base/src/hooks/useKeyboardDismissable.ts
+@@ -1,4 +1,3 @@
+-import React from 'react';
+ import { useEffect } from 'react';
+ import { BackHandler } from 'react-native';
+ 
+@@ -8,6 +7,7 @@ type IParams = {
+ };
+ 
+ let keyboardDismissHandlers: Array<() => any> = [];
++
+ export const keyboardDismissHandlerManager = {
+   push: (handler: () => any) => {
+     keyboardDismissHandlers.push(handler);
+@@ -27,16 +27,14 @@ export const keyboardDismissHandlerManager = {
+  * Handles attaching callback for Escape key listener on web and Back button listener on Android
+  */
+ export const useKeyboardDismissable = ({ enabled, callback }: IParams) => {
+-  React.useEffect(() => {
++  useEffect(() => {
+     let cleanupFn = () => {};
+     if (enabled) {
+       cleanupFn = keyboardDismissHandlerManager.push(callback);
+     } else {
+       cleanupFn();
+     }
+-    return () => {
+-      cleanupFn();
+-    };
++    return () => cleanupFn();
+   }, [enabled, callback]);
+ 
+   useBackHandler({ enabled, callback });
+@@ -44,16 +42,21 @@ export const useKeyboardDismissable = ({ enabled, callback }: IParams) => {
+ 
+ export function useBackHandler({ enabled, callback }: IParams) {
+   useEffect(() => {
+-    let backHandler = () => {
++    const backHandler = () => {
+       callback();
+       return true;
+     };
++
++    let subscription: { remove: () => void } | null = null;
++
+     if (enabled) {
+-      BackHandler.addEventListener('hardwareBackPress', backHandler);
+-    } else {
+-      BackHandler.removeEventListener('hardwareBackPress', backHandler);
++      subscription = BackHandler.addEventListener('hardwareBackPress', backHandler);
+     }
+-    return () =>
+-      BackHandler.removeEventListener('hardwareBackPress', backHandler);
++
++    return () => {
++      if (subscription) {
++        subscription.remove(); // proper cleanup
++      }
++    };
+   }, [enabled, callback]);
+ }

@@ -1,0 +1,12 @@
+declare module '*.jpg';
+declare module '*.png';
+declare module '*.svg';
+declare module '*.gif';
+declare module '*.geojson';
+declare module 'date-fns';
+declare module 'react-native-datepicker';
+declare module 'react-native-push-notification';
+declare module '@turf/turf';
+declare module 'react-native-multi-select';
+declare module 'react-native-intent-launcher';
+declare module  'react-native-vector-icons/MaterialIcons'
